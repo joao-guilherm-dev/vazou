@@ -1,0 +1,6 @@
+- id: vazou
+  name: vazou
+  description: Barra commit com segredo ou dado pessoal
+  entry: vazou --staged --minimo medio
+  language: python
+  pass_filenames: false

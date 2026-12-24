@@ -1,0 +1,29 @@
+name: vazou
+description: Acha segredos e dados pessoais brasileiros (CPF, CNPJ) no código e no histórico do Git
+author: João Guilherme
+branding: { icon: shield, color: red }
+inputs:
+  historico:
+    description: Varrer todos os commits (exige fetch-depth 0 no checkout)
+    default: "true"
+  minimo:
+    description: Gravidade mínima (alto, medio ou baixo)
+    default: medio
+  sarif:
+    description: Arquivo SARIF de saída
+    default: vazou.sarif
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ORIGEM: ${{ github.action_path }}
+        HISTORICO: ${{ inputs.historico }}
+        MINIMO: ${{ inputs.minimo }}
+        SARIF: ${{ inputs.sarif }}
+      run: |
+        export PYTHONPATH="$ORIGEM"
+        opcoes=(--minimo "$MINIMO")
+        if [ "$HISTORICO" = "true" ]; then opcoes+=(--historico); fi
+        python3 -m vazou . "${opcoes[@]}" --formato sarif --saida "$SARIF" || [ $? -eq 1 ]
+        python3 -m vazou . "${opcoes[@]}"
