@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }      # sem isso o histórico vem cortado
       - uses: joao-guilherm-dev/vazou@main
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with: { sarif_file: vazou.sarif }
 ```
